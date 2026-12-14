@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Машинка</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        
+        radial-gradient(circle at 82% 20%, #ffe066 0 42px, rgba(255, 224, 102, 0.25) 43px 68px, transparent 69px),
+       
+        repeating-linear-gradient(
+          90deg,
+          #f8f9fa 0 48px,
+          transparent 48px 92px
+        ) 0 calc(100% - 46px) / 100% 6px no-repeat,
+        
+        linear-gradient(#3b4048, #2b2f36) 0 100% / 100% 96px no-repeat,
+        linear-gradient(#52b788, #40916c) 0 calc(100% - 96px) / 100% 28px no-repeat,
+        linear-gradient(#74c0fc, #d0ebff);
+    }
+
+    .car {
+      position: fixed;
+      left: 0;
+      bottom: 62px;
+      width: 200px;
+      height: 92px;
+      animation: drive 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* кузов, кабина, окна и фары */
+    .car::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 18px 0;
+      background:
+        linear-gradient(#fff3bf, #ffd43b) 186px 40px / 14px 12px no-repeat,
+        linear-gradient(#ffa8a8, #c92a2a) 0 40px / 8px 14px no-repeat,
+        linear-gradient(135deg, #e7f5ff, #74c0fc) 104px 10px / 40px 22px no-repeat,
+        linear-gradient(135deg, #e7f5ff, #74c0fc) 54px 10px / 42px 22px no-repeat,
+        linear-gradient(#f03e3e, #e03131) 42px 2px / 112px 34px no-repeat,
+        linear-gradient(#e03131, #b02525) 0 32px / 200px 42px no-repeat;
+      border-radius: 16px 26px 8px 8px;
+    }
+    .car::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      bottom: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #dee2e6 0 9px, #495057 10px 12px, #1a1d20 13px 20px);
+      box-shadow: 112px 0 0 #1a1d20;
+    }
+
+    @keyframes drive {
+      from {
+        transform: translateX(-200px);
+      }
+      to {
+        transform: translateX(calc(100vw - 250px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="car"></div>
+</body>
+</html>
